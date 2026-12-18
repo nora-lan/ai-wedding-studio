@@ -522,7 +522,7 @@ export default function WeddingFilms({
                         )}
                         <button
                           type="button"
-                          className={`btn ${film.featured ? 'btn-primary' : 'btn-ghost'} film-select-btn`}
+                          className="btn btn-ghost film-select-btn"
                           onClick={() =>
                             film.fixedPrice
                               ? addFixedWorkToCart(film)

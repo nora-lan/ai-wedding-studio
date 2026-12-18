@@ -2160,8 +2160,13 @@ p {
   flex: 1;
   min-height: 32px;
   padding: 0 14px;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
+}
+
+.btn-ghost.film-select-btn {
+  color: var(--gold-bright);
 }
 
 .films-process {
