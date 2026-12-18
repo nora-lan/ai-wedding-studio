@@ -501,12 +501,9 @@ export default function WeddingFilms({
                     {isGift ? '，随套餐免费赠送。' : '，固定标价一价全包。'}
                   </p>
 
-                  <div className="film-card-divider" aria-hidden="true" />
-
-                  {isGift ? (
-                    <div className="film-gift-note">✦ {film.giftNote}，选定婚礼电影套餐即免费获赠</div>
-                  ) : (
+                  {!isGift && (
                     <>
+                      <div className="film-card-divider" aria-hidden="true" />
                       <div className="film-actions">
                         {canSelect && (
                           <button
