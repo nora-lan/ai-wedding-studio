@@ -1,0 +1,512 @@
+/* ==========================================================================
+   精选纪实 JOURNAL · 动作与背景灵感库
+   ========================================================================== */
+.journal-page {
+  min-height: 100svh;
+  padding: 68px clamp(18px, 4.5vw, 64px) 90px;
+  background:
+    radial-gradient(ellipse at 12% 6%, rgba(230, 195, 157, 0.14), transparent 44%),
+    radial-gradient(ellipse at 88% 26%, rgba(132, 74, 68, 0.13), transparent 46%),
+    var(--ink);
+}
+
+.journal-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.journal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(230, 195, 157, 0.14);
+}
+
+.journal-meta {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(248, 242, 233, 0.6);
+  text-transform: uppercase;
+}
+
+.journal-hero {
+  max-width: 860px;
+  margin-bottom: 20px;
+  animation: rise-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.journal-hero h1 {
+  margin: 10px 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+}
+
+.journal-hero h1 em {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+
+.journal-lead {
+  max-width: 720px;
+  font-size: 12.5px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.journal-lead strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+/* 分类 Tab */
+.journal-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 2px;
+}
+
+.journal-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.journal-tab {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid rgba(230, 195, 157, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.journal-tab:hover {
+  border-color: rgba(230, 195, 157, 0.4);
+  color: var(--cream);
+}
+
+.journal-tab.is-active {
+  border-color: rgba(230, 195, 157, 0.5);
+  background: var(--gold-gradient);
+  color: #17100b;
+  box-shadow: 0 8px 22px rgba(230, 195, 157, 0.22);
+}
+
+.journal-tab-cn {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.journal-tab-en {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.journal-tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.journal-tab.is-active .journal-tab-count {
+  background: rgba(22, 16, 14, 0.14);
+}
+
+/* 图片网格 */
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+  gap: 22px;
+}
+
+.journal-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid rgba(230, 195, 157, 0.16);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ink-elevated);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--stagger) * 45ms);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.journal-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(230, 195, 157, 0.48);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
+}
+
+.journal-card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #100c0a;
+}
+
+.journal-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journal-card:hover .journal-card-media img {
+  transform: scale(1.05);
+}
+
+.journal-card-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 6, 5, 0.22) 0%, transparent 34%, transparent 62%, rgba(8, 6, 5, 0.72) 100%);
+  pointer-events: none;
+}
+
+.journal-card-index {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 195, 157, 0.55);
+  background: rgba(11, 9, 8, 0.62);
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.journal-card-zoom {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(11, 9, 8, 0.76);
+  border: 1px solid rgba(230, 195, 157, 0.34);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.journal-card:hover .journal-card-zoom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.journal-card-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px 16px;
+}
+
+.journal-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.journal-card-sub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(230, 195, 157, 0.78);
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.journal-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(230, 195, 157, 0.14);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.journal-footnote button {
+  border: 0;
+  background: transparent;
+  color: var(--gold-bright);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.journal-footnote button:hover {
+  text-decoration: underline;
+}
+
+/* 大图预览层 */
+.journal-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 40px);
+  background: rgba(6, 4, 3, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: cart-fade 0.28s ease both;
+}
+
+.journal-lb-figure {
+  margin: 0;
+  max-width: min(92vw, 900px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.journal-lb-figure img {
+  max-width: 100%;
+  max-height: calc(92vh - 64px);
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid rgba(230, 195, 157, 0.26);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+}
+
+.journal-lb-figure figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--cream);
+}
+
+.journal-lb-count {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--gold-bright);
+  letter-spacing: 0.1em;
+}
+
+.journal-lb-figure figcaption b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.journal-lb-figure figcaption small {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(230, 195, 157, 0.78);
+  text-transform: uppercase;
+}
+
+.journal-lb-close,
+.journal-lb-nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(230, 195, 157, 0.34);
+  background: rgba(20, 15, 12, 0.8);
+  color: var(--cream);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.journal-lb-close:hover,
+.journal-lb-nav:hover {
+  border-color: var(--gold);
+  background: rgba(230, 195, 157, 0.16);
+}
+
+.journal-lb-close {
+  top: 22px;
+  right: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.journal-lb-nav {
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.journal-lb-nav.is-prev {
+  left: clamp(12px, 3vw, 40px);
+}
+
+.journal-lb-nav.is-next {
+  right: clamp(12px, 3vw, 40px);
+}
+
+.journal-lb-nav:hover.is-prev {
+  transform: translateX(-3px);
+}
+
+.journal-lb-nav:hover.is-next {
+  transform: translateX(3px);
+}
+
+/* 响应式 */
+@media (max-width: 640px) {
+  .journal-page {
+    padding: 56px 16px 70px;
+  }
+
+  .journal-topbar {
+    margin-bottom: 28px;
+  }
+
+  .journal-meta {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-align: right;
+  }
+
+  .journal-hero {
+    margin-bottom: 32px;
+  }
+
+  .journal-hero h1 {
+    font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+  }
+
+  .journal-lead {
+    font-size: 13.5px;
+    line-height: 1.9;
+  }
+
+  .journal-tabs {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .journal-tab {
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  .journal-tab-cn {
+    font-size: 12.5px;
+  }
+
+  .journal-tab-en {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .journal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .journal-card-media {
+    aspect-ratio: 3 / 4;
+  }
+
+  .journal-card-info {
+    padding: 11px 12px 13px;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .journal-card-title {
+    font-size: 13.5px;
+  }
+
+  .journal-card-sub {
+    text-align: left;
+    font-size: 10px;
+  }
+
+  .journal-card-zoom {
+    display: none;
+  }
+
+  .journal-footnote {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .journal-lb-nav {
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+  }
+
+  .journal-lb-nav.is-prev {
+    left: 8px;
+  }
+
+  .journal-lb-nav.is-next {
+    right: 8px;
+  }
+}
+
+
+/* 嵌入作品集时的无外边距融合模式 */
+.journal-page.is-embedded {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.journal-page.is-embedded .journal-shell {
+  max-width: 100%;
+}
+
+.journal-page.is-embedded .journal-tabs {
+  justify-content: center;
+}

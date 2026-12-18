@@ -1,0 +1,526 @@
+/* ---------- PRICING · 透明价格介绍页面 ---------- */
+.pricing-page {
+  min-height: 100svh;
+  padding: 68px clamp(16px, 4.5vw, 64px) 84px;
+  background:
+    radial-gradient(ellipse at 14% 8%, rgba(230, 195, 157, 0.14), transparent 46%),
+    radial-gradient(ellipse at 86% 24%, rgba(132, 74, 68, 0.14), transparent 46%),
+    var(--ink);
+}
+
+.pricing-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.pricing-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(230, 195, 157, 0.14);
+}
+
+.pricing-block {
+  margin-bottom: 36px;
+}
+
+.pricing-block-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pricing-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.pricing-block-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-weight: 500;
+  color: #fff;
+}
+
+.pricing-highlight-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 195, 157, 0.34);
+  background: rgba(230, 195, 157, 0.09);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gold-bright);
+}
+
+.pricing-link-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 195, 157, 0.36);
+  background: rgba(230, 195, 157, 0.08);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.pricing-link-btn:hover {
+  background: rgba(230, 195, 157, 0.18);
+  border-color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+/* 婚纱照 4 列套餐卡 */
+.pricing-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px);
+  align-items: stretch;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(230, 195, 157, 0.18);
+  background: linear-gradient(165deg, rgba(26, 20, 17, 0.9), rgba(14, 11, 9, 0.96));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 195, 157, 0.44);
+}
+
+.pricing-card.is-featured {
+  border-color: rgba(230, 195, 157, 0.56);
+  background: linear-gradient(165deg, rgba(40, 30, 22, 0.95), rgba(18, 13, 10, 0.98));
+  box-shadow: 0 20px 48px rgba(230, 195, 157, 0.12);
+}
+
+.pricing-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pricing-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(230, 195, 157, 0.14);
+  border: 1px solid rgba(230, 195, 157, 0.28);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.pricing-card.is-featured .pricing-tag {
+  background: var(--gold-gradient);
+  border-color: transparent;
+  color: #16100b;
+}
+
+.pricing-card-top small {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(248, 242, 233, 0.48);
+}
+
+.pricing-card h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.pricing-amount {
+  margin: 10px 0 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(230, 195, 157, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pricing-amount strong {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--gold-bright);
+}
+
+.pricing-amount span {
+  font-size: 11.5px;
+  color: rgba(248, 242, 233, 0.64);
+}
+
+.pricing-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.pricing-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(248, 242, 233, 0.84);
+}
+
+.pricing-list i {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--gold);
+  margin-top: 3px;
+}
+
+.pricing-add-btn {
+  width: 100%;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 195, 157, 0.36);
+  background: rgba(230, 195, 157, 0.08);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.pricing-add-btn:hover {
+  background: rgba(230, 195, 157, 0.2);
+  border-color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+.pricing-add-btn.is-primary {
+  background: var(--gold-gradient);
+  border-color: transparent;
+  color: #16100b;
+}
+
+.pricing-add-btn.is-added {
+  background: rgba(20, 40, 29, 0.85);
+  border-color: rgba(158, 216, 181, 0.6);
+  color: #a9e4c0;
+}
+
+/* 婚礼电影：上方视频 + 下方价格简介 / 赠品 */
+.pricing-film-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pricing-film-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(230, 195, 157, 0.18);
+  background: linear-gradient(165deg, rgba(25, 20, 17, 0.88), rgba(14, 11, 9, 0.96));
+}
+
+.pricing-film-top {
+  display: grid;
+  grid-template-columns: 157px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.pricing-film-card.is-custom {
+  border-color: rgba(230, 195, 157, 0.36);
+}
+
+.pricing-film-card.is-gift {
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.pricing-film-media {
+  position: relative;
+  width: 157px;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.pricing-film-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pricing-film-duration {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(11, 9, 8, 0.78);
+  color: var(--cream);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+.pricing-film-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.pricing-film-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 195, 157, 0.4);
+  background: rgba(230, 195, 157, 0.08);
+  color: var(--gold-bright);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pricing-film-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 2px 2px 4px;
+}
+
+.pricing-film-info-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.pricing-film-info-head h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.pricing-film-range {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  flex: none;
+  align-self: center;
+}
+
+.pricing-film-card.is-gift .pricing-film-range {
+  font-size: 16px;
+}
+
+.pricing-film-summary {
+  flex-basis: 100%;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(248, 242, 233, 0.66);
+  margin: 0;
+}
+
+.pricing-film-gift {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(230, 195, 157, 0.16);
+}
+
+.pricing-film-gift-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.pricing-film-gift-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px dashed rgba(230, 195, 157, 0.4);
+  background: rgba(230, 195, 157, 0.08);
+  color: var(--gold-bright);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.pricing-film-gift-tag.is-highlight {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gold-bright);
+  box-shadow: none;
+}
+
+.pricing-film-add-btn {
+  flex: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 195, 157, 0.5);
+  background: transparent;
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.pricing-film-add-btn:hover {
+  border-color: var(--gold-bright);
+  color: #fff;
+}
+
+.pricing-film-add-btn.is-added {
+  border-color: rgba(158, 216, 181, 0.6);
+  color: #a9e4c0;
+}
+
+.pricing-film-gift small {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: rgba(248, 242, 233, 0.6);
+}
+
+.pricing-foot-cta {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(230, 195, 157, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.pricing-foot-cta p {
+  font-size: 12.5px;
+  color: rgba(248, 242, 233, 0.7);
+}
+
+.pricing-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 1020px) {
+  .pricing-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .pricing-film-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 窄屏：视频在左，标题/徽章/价格放到视频右侧上方，简介横跨下方整行 */
+@media (max-width: 640px) {
+  .pricing-film-top {
+    grid-template-columns: 157px minmax(0, 1fr);
+    gap: 8px 12px;
+    align-items: start;
+  }
+
+  .pricing-film-media {
+    width: 157px;
+  }
+
+  .pricing-film-info {
+    display: contents;
+  }
+
+  .pricing-film-info-head {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin: 0;
+  }
+
+  .pricing-film-title-wrap {
+    flex: 1 1 100%;
+  }
+
+  .pricing-film-info-head h3 {
+    font-size: 16px;
+  }
+
+  .pricing-film-range {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .pricing-film-badge {
+    font-size: 9px;
+    padding: 2px 6px;
+  }
+
+  .pricing-film-summary {
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 0;
+  }
+
+  .pricing-film-gift {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .pricing-page {
+    padding: 60px 14px 68px;
+  }
+
+  .pricing-photo-grid {
+    grid-template-columns: 1fr;
+  }
+}

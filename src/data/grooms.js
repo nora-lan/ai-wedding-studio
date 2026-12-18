@@ -1,0 +1,46 @@
+export const groomCategories = [
+  { id: 'all', label: '全部款式', en: 'ALL', count: 32 },
+  { id: 'classic', label: '经典 · 黑色礼服', en: 'BLACK TIE', count: 11 },
+  { id: 'chinese', label: '中式 · 仪典', en: 'ORIENTAL', count: 9 },
+  { id: 'vintage', label: '复古 · 咖色西装', en: 'VINTAGE', count: 7 },
+  { id: 'ivory', label: '象牙 · 白色礼服', en: 'IVORY', count: 3 },
+  { id: 'color', label: '酒红 · 彩色', en: 'COLOR', count: 2 },
+]
+
+export const grooms = [
+  { id: 1, name: '银霜星钻戗驳领', en: 'Crystal Peak Lapel', category: 'classic' },
+  { id: 2, name: '雾咖廓形西装', en: 'Taupe Relaxed Suit', category: 'vintage' },
+  { id: 3, name: '经典黑礼服 · 红花', en: 'Classic Black Tie', category: 'classic' },
+  { id: 4, name: '双排扣塔士多', en: 'Double-breasted Tuxedo', category: 'classic' },
+  { id: 5, name: '金竹立领中山装', en: 'Golden Bamboo Collar', category: 'chinese' },
+  { id: 6, name: '复古马甲三件套', en: 'Heritage Waistcoat', category: 'vintage' },
+  { id: 7, name: '金龙盘扣中山装', en: 'Golden Dragon Embroidery', category: 'chinese' },
+  { id: 8, name: '酒红缎面三件套', en: 'Burgundy Satin Suit', category: 'color' },
+  { id: 9, name: '象牙白双排扣', en: 'Ivory Double-breasted', category: 'ivory' },
+  { id: 10, name: '金枝刺绣立领', en: 'Golden Blossom Collar', category: 'chinese' },
+  { id: 11, name: '黑领带白花礼服', en: 'Black Tie & Camellia', category: 'classic' },
+  { id: 12, name: '咖色马甲三件套', en: 'Taupe Three-piece', category: 'vintage' },
+  { id: 13, name: '白缎青果领塔士多', en: 'White Shawl Lapel', category: 'classic' },
+  { id: 14, name: '双排扣青果领 · 蝶', en: 'Butterfly Shawl Tuxedo', category: 'classic' },
+  { id: 15, name: '星芒斜襟立领', en: 'Stardust Asymmetric Collar', category: 'chinese' },
+  { id: 16, name: '深灰细条纹三件套', en: 'Pinstripe Three-piece', category: 'vintage' },
+  { id: 17, name: '花卉领带黑礼服', en: 'Floral Tie Noir', category: 'classic' },
+  { id: 18, name: '山茶领结礼服', en: 'Camellia Bow Tie', category: 'classic' },
+  { id: 19, name: '象牙白印花领巾', en: 'Ivory Printed Scarf', category: 'ivory' },
+  { id: 20, name: '可可棕三件套', en: 'Cocoa Three-piece', category: 'vintage' },
+  { id: 21, name: '咖色双排扣四件套', en: 'Taupe Double-breasted', category: 'vintage' },
+  { id: 22, name: '高领青果领 · 绿宝石', en: 'High-collar Emerald', category: 'classic' },
+  { id: 23, name: '白西装 · 绿领带', en: 'Ivory & Green Tie', category: 'ivory' },
+  { id: 24, name: '盘扣立领中山装', en: 'Frog-button Collar', category: 'chinese' },
+  { id: 25, name: '酒红双排扣 · 银雪', en: 'Burgundy Snowbrooch', category: 'color' },
+  { id: 26, name: '星点双排扣', en: 'Starlit Double-breasted', category: 'classic' },
+  { id: 27, name: '米白马甲咖色套装', en: 'Cream Waistcoat Suit', category: 'vintage' },
+  { id: 28, name: '金竹戗驳领', en: 'Golden Bamboo Lapel', category: 'chinese' },
+  { id: 29, name: '朱红龙纹圆领袍', en: 'Crimson Dragon Robe', category: 'chinese' },
+  { id: 30, name: '红妆秀禾长袍', en: 'Red Xiuhe Groom Robe', category: 'chinese' },
+  { id: 31, name: '金蓝新中式礼服', en: 'Gold & Indigo Ceremonial', category: 'chinese' },
+  { id: 32, name: '双排扣银胸针', en: 'Silver Brooch Tuxedo', category: 'classic' },
+]
+
+export const groomImage = (id) =>
+  `/images/grooms/groom-${String(id).padStart(2, '0')}.webp`
