@@ -97,7 +97,6 @@ export default function CartPage({
           <button type="button" className="films-back" onClick={onBack}>
             <span aria-hidden="true">←</span> 返回首页
           </button>
-          <span className="cart-page-meta">{PHOTO_PRICE_FULL}</span>
         </div>
 
         <header className="cart-page-hero">

@@ -501,6 +501,7 @@ p {
 
 .hero-carousel-stage {
   position: relative;
+  margin-top: 20px;
   width: clamp(270px, min(31vw, 62vh), 420px);
   max-width: 100%;
   display: flex;
