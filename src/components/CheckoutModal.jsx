@@ -10,6 +10,7 @@ import {
   buildSelectionCopyText,
   generateSelectionPoster,
 } from '../utils/selectionPoster.js'
+import { getFilmPosterByCartItem } from '../data/filmPricing.js'
 import '../cart.css'
 
 function createInitialOrderMeta() {
@@ -272,11 +273,18 @@ export default function CheckoutModal({ items = [], customer = {}, getCombos, on
               </div>
 
               <div className="checkout-items">
-                {items.map((item) => (
+                {items.map((item) => {
+                  const thumbSrc = item.image || getFilmPosterByCartItem(item)
+                  return (
                   <div className="checkout-item" key={item.key}>
-                    <div className={`checkout-item-thumb${item.image ? '' : ' is-icon'}`}>
-                      {item.image ? (
-                        <img src={item.image} alt={item.name} />
+                    <div className={`checkout-item-thumb${thumbSrc ? '' : ' is-icon'}${item.kind === 'film' ? ' is-film' : ''}`}>
+                      {thumbSrc ? (
+                        <>
+                          <img src={thumbSrc} alt={item.name} />
+                          {item.kind === 'film' && (
+                            <span className="cart-thumb-play is-sm" aria-hidden="true">▶</span>
+                          )}
+                        </>
                       ) : (
                         <span>{item.kind === 'film' ? '▶' : '✦'}</span>
                       )}
@@ -293,7 +301,8 @@ export default function CheckoutModal({ items = [], customer = {}, getCombos, on
                       <small>× {item.qty || 1}</small>
                     </div>
                   </div>
-                ))}
+                  )
+                })}
               </div>
 
               <div className="checkout-inline-total">

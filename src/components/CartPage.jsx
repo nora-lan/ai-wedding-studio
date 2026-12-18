@@ -7,6 +7,7 @@ import {
   FILM_PRICE_BRIEF,
 } from '../data/packages.js'
 import { ACTION_SHOTS, BACKDROP_SHOTS, COMBO_SLOTS } from '../data/journalData.js'
+import { getFilmPosterByCartItem } from '../data/filmPricing.js'
 import ComboSelect from './ComboSelect.jsx'
 import '../cart.css'
 
@@ -164,6 +165,7 @@ export default function CartPage({
                   const comboOpen = Boolean(openCombos[item.key])
                   const freeQty = giftAllocByKey[item.key] || 0
                   const isFullyFree = freeQty > 0 && freeQty >= (item.qty || 1)
+                  const thumbSrc = item.image || getFilmPosterByCartItem(item)
 
                   return (
                     <div
@@ -173,13 +175,30 @@ export default function CartPage({
                       {item.isCouple && item.secondaryImage ? (
                         <div className="cart-thumb-couple" aria-label="双人造型组合预览">
                           <img src={item.image} alt="" />
-                          <span className="cart-thumb-link" aria-hidden="true">×</span>
+                          {onUnpairItem ? (
+                            <button
+                              type="button"
+                              className="cart-thumb-link is-clickable"
+                              title="拆分为单件"
+                              aria-label={`将「${item.name}」拆分为单件`}
+                              onClick={() => onUnpairItem(item.key)}
+                            >
+                              ×
+                            </button>
+                          ) : (
+                            <span className="cart-thumb-link" aria-hidden="true">×</span>
+                          )}
                           <img src={item.secondaryImage} alt="" />
                         </div>
                       ) : (
-                        <div className={`cart-thumb${item.image ? '' : ' is-package'}`}>
-                          {item.image ? (
-                            <img src={item.image} alt={item.name} />
+                        <div className={`cart-thumb${thumbSrc ? '' : ' is-package'}${item.kind === 'film' ? ' is-film' : ''}`}>
+                          {thumbSrc ? (
+                            <>
+                              <img src={thumbSrc} alt={item.name} />
+                              {item.kind === 'film' && (
+                                <span className="cart-thumb-play" aria-hidden="true">▶</span>
+                              )}
+                            </>
                           ) : (
                             <span aria-hidden="true">{item.kind === 'film' ? '▶' : '✦'}</span>
                           )}
@@ -243,7 +262,9 @@ export default function CartPage({
                         </div>
 
                         <b>{item.name}</b>
-                        <small>{item.subtitle}</small>
+                        <small>
+                          {item.isCouple ? '双人造型 · 5 套 / 50 张照片 / 15 张精修' : item.subtitle}
+                        </small>
                         <div className="cart-item-bottom">
                           <span className="cart-item-price">
                             {isFullyFree ? (
@@ -411,10 +432,6 @@ export default function CartPage({
                   <span>甄选合计</span>
                   <strong>{formatPrice(total)}</strong>
                 </div>
-
-                <p className="cart-note">
-                  ✦ {PHOTO_PRICE_FULL} · 婚礼电影按档位减免对应婚纱照（¥1,999 免 2 套 / ¥2,999 免 3 套 / ¥3,999 免 6 套 / ¥4,999 免 8 套），超出部分按档位计费 · 男女礼服可合并配对
-                </p>
 
                 <button
                   type="button"

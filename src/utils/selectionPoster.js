@@ -1,4 +1,5 @@
 import { calculateCartPricing } from '../data/packages.js'
+import { getFilmPosterByCartItem } from '../data/filmPricing.js'
 
 const KIND_LABELS = {
   film: '婚礼电影',
@@ -199,7 +200,7 @@ export async function generateSelectionPoster({
   // 并行预加载产品缩略图与顾问真实微信二维码
   const [qrImg, ...thumbImgs] = await Promise.all([
     loadImageSafe(ADVISOR_INFO.qrSrc),
-    ...preparedItems.map((it) => loadImageSafe(it.image)),
+    ...preparedItems.map((it) => loadImageSafe(it.image || getFilmPosterByCartItem(it))),
   ])
 
   const canvas = document.createElement('canvas')

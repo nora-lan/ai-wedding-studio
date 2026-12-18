@@ -183,6 +183,7 @@ export const FILM_WORKS = [
     subtitle: '婚礼预告短片',
     sampleDuration: '00:13',
     video: '/videos/wedding-film-03.mp4',
+    poster: '/videos/posters/wedding-film-03.jpg',
     scene: '电子请柬 · 朋友圈官宣 · 迎宾循环',
     curationQuote: '“一束微光掠过请柬边缘，凝练的光影呼吸，足以让所有宾客记住你们眼里的星辰。”',
     description:
@@ -199,6 +200,7 @@ export const FILM_WORKS = [
     subtitle: '轻叙事浪漫短片',
     sampleDuration: '00:36',
     video: '/videos/wedding-film-05.mp4',
+    poster: '/videos/posters/wedding-film-05.jpg',
     scene: '婚宴迎宾大屏 · 社交媒体高光 · 双人纪念',
     curationQuote: '“花影在慢门里层层舒展，把迎宾时刻谱写成一首温柔的胶片序曲。”',
     description:
@@ -215,6 +217,7 @@ export const FILM_WORKS = [
     subtitle: '主题婚礼短片',
     sampleDuration: '00:48',
     video: '/videos/wedding-film-02.mp4',
+    poster: '/videos/posters/wedding-film-02.jpg',
     scene: '婚礼主屏暖场 · 仪式开场 · 永久珍藏',
     curationQuote: '“多幕场景如记忆叠印，在誓言落下的那一瞬，成就全场静默凝望的主礼高光。”',
     description:
@@ -232,6 +235,7 @@ export const FILM_WORKS = [
     subtitle: '梦幻视效婚礼片',
     sampleDuration: '00:53',
     video: '/videos/wedding-film-04.mp4',
+    poster: '/videos/posters/wedding-film-04.jpg',
     scene: '暗场灯光秀衔接 · 酒店巨幕开场 · 奇幻旅拍',
     curationQuote: '“跨越现实疆界的光粒与星海，让你们的爱情像一部奇幻银幕史诗。”',
     description:
@@ -249,6 +253,7 @@ export const FILM_WORKS = [
     subtitle: '高定婚礼微电影',
     sampleDuration: '01:38',
     video: '/videos/wedding-film-01.mp4',
+    poster: '/videos/posters/wedding-film-01.jpg',
     scene: '主礼核心微电影 · 山海旷野大屏展映',
     curationQuote: '“导演级分镜与山海光影交织，镌刻一部可传阅一生的爱情微电影。”',
     description:
@@ -267,6 +272,7 @@ export const FILM_WORKS = [
     subtitle: '殿堂级长篇婚礼电影',
     sampleDuration: '02:35',
     video: '/videos/wedding-film-06.mp4',
+    poster: '/videos/posters/wedding-film-06.jpg',
     scene: '殿堂主礼长篇巨制 · 古风/殿堂跨时空叙事',
     curationQuote: '“恢弘光影调度与东方电影美学共鸣，还原相识到步入殿堂的每一个动人篇章。”',
     description:
@@ -294,4 +300,14 @@ export function getFilmGiftLabel(work) {
 export function getFilmGiftSummary(work) {
   if (!work || !work.fixedPrice) return ''
   return getFilmGiftLabel(work) || '不含 AI 写真'
+}
+
+// 根据购物车电影项反查视频预览封面（兼容未写入 image 字段的历史购物车数据）
+export function getFilmPosterByCartItem(item) {
+  if (!item) return ''
+  if (item.image) return item.image
+  if (item.kind !== 'film' || typeof item.key !== 'string') return ''
+  const id = item.key.match(/^film:([^:]+)/)?.[1]
+  if (!id) return ''
+  return FILM_WORKS.find((work) => work.id === id)?.poster || ''
 }

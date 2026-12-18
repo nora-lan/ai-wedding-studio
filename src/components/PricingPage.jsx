@@ -28,6 +28,7 @@ export default function PricingPage({
       kind: 'film',
       name: `${work.title}（一价全包）`,
       subtitle: `固定价 · ${getFilmGiftSummary(work)} · 含免费修改 · 16:9＋9:16双版`,
+      image: work.poster,
       price: work.fixedPrice,
       giftPhotoSets: work.giftPhotoSets || 0,
     })
@@ -64,6 +65,7 @@ export default function PricingPage({
                   <div className="pricing-film-media">
                     <video
                       src={work.video}
+                      poster={work.poster}
                       autoPlay
                       muted
                       loop

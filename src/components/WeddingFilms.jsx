@@ -200,6 +200,7 @@ export default function WeddingFilms({
         kind: 'film',
         name: `${work.title}（一价全包）`,
         subtitle: `固定价 ¥${formatNumber(work.fixedPrice)} · ${plan.giftPhotosLabel} · ${plan.revisionLabel} · 16:9＋9:16双版`,
+        image: work.poster,
         price: work.fixedPrice,
         giftPhotoSets: work.giftPhotoSets || 0,
       }
@@ -209,6 +210,7 @@ export default function WeddingFilms({
       kind: 'film',
       name: `${work.title}（${plan.type === 'template' ? '模板款' : '定制款'} · ${plan.durationLabel}）`,
       subtitle: `${plan.name} · ${plan.giftPhotosLabel} · ${plan.revisionLabel} · 16:9＋9:16双版`,
+      image: work.poster,
       price: plan.price,
     }
   }
@@ -477,9 +479,7 @@ export default function WeddingFilms({
                     <h2>{film.title}</h2>
                     {isGift ? (
                       <span className="film-price-serif is-gift">赠品</span>
-                    ) : film.fixedPrice ? (
-                      <strong className="film-price-serif">¥{formatNumber(film.fixedPrice)}</strong>
-                    ) : (
+                    ) : film.fixedPrice ? null : (
                       <button
                         type="button"
                         className={`film-details-toggle${chosenPlan ? ' is-chosen' : ''}`}
@@ -529,7 +529,7 @@ export default function WeddingFilms({
                               : openSkuPicker(film, 'buy')
                           }
                         >
-                          {film.fixedPrice ? '固定标价 · 一价全包' : '立即定制'}
+                          {film.fixedPrice ? `¥${formatNumber(film.fixedPrice)}` : '立即定制'}
                         </button>
                       </div>
                       <p className="film-card-footnote">

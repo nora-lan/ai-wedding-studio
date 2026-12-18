@@ -6,6 +6,7 @@ import {
   FILM_PRICE_BRIEF,
 } from '../data/packages.js'
 import { useSwipeGesture } from '../hooks/useSwipeGesture.js'
+import { getFilmPosterByCartItem } from '../data/filmPricing.js'
 import '../cart.css'
 
 const KIND_LABELS = {
@@ -32,7 +33,6 @@ export default function CartDrawer({
     retouchCount,
     photoSetQty,
     photoSetPrice,
-    giftSetCount,
     freePhotoQty,
     remainingGiftQty,
   } = calculateCartPricing(items)
@@ -113,11 +113,18 @@ export default function CartDrawer({
               </button>
             </div>
           ) : (
-            items.map((item) => (
+            items.map((item) => {
+              const thumbSrc = item.image || getFilmPosterByCartItem(item)
+              return (
               <div className="cart-item" key={item.key}>
-                <div className={`cart-thumb${item.image ? '' : ' is-package'}`}>
-                  {item.image ? (
-                    <img src={item.image} alt={item.name} />
+                <div className={`cart-thumb${thumbSrc ? '' : ' is-package'}${item.kind === 'film' ? ' is-film' : ''}`}>
+                  {thumbSrc ? (
+                    <>
+                      <img src={thumbSrc} alt={item.name} />
+                      {item.kind === 'film' && (
+                        <span className="cart-thumb-play" aria-hidden="true">▶</span>
+                      )}
+                    </>
                   ) : (
                     <span aria-hidden="true">{item.kind === 'film' ? '▶' : '✦'}</span>
                   )}
@@ -158,7 +165,8 @@ export default function CartDrawer({
                   ×
                 </button>
               </div>
-            ))
+              )
+            })
           )}
         </div>
 

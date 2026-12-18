@@ -245,7 +245,7 @@ export default function App() {
         kind: 'style',
         isCouple: true,
         name: `${women.name} × ${men.name}`,
-        subtitle: '双人高定造型（女士婚纱＋男士礼服）· 算 1 件（5 套 / 50 张照片 / 15 张精修）',
+        subtitle: '双人造型 · 5 套 / 50 张照片 / 15 张精修',
         image: women.image,
         secondaryImage: men.image,
         price: 299,
