@@ -368,6 +368,7 @@ p {
 }
 
 .hero-desc {
+  margin-top: 10px;
   max-width: clamp(320px, 34vw, 440px);
   font-size: clamp(12px, 1.02vw, 13.5px);
   font-weight: 400;
@@ -2774,7 +2775,7 @@ p {
   }
 
   .hero-desc {
-    margin-top: 0;
+    margin-top: 10px;
     max-width: clamp(260px, 80vw, 340px);
     font-size: clamp(11px, 2.7vw, 12.5px);
     line-height: 1.68;
