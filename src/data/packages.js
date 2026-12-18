@@ -73,8 +73,6 @@ export const stylePrice = 299
 export const PHOTO_SET_BASE_PRICE = 299
 export const PHOTO_SET_INCLUDED = 5
 export const PHOTO_SET_TIER_PRICE = 299
-// 赠品写真折算单价：按入门单件 ¥299 ÷ 5 套 = ¥59.8/套
-export const GIFT_SET_UNIT_PRICE = PHOTO_SET_TIER_PRICE / SETS_PER_ITEM
 
 // 婚纱照打包价：每满 5 件为一档，每档 ¥299
 export function getPhotoSetPrice(qty) {
@@ -107,34 +105,48 @@ export function calculateCartPricing(items = []) {
     (sum, item) => (isBundleItem(item) ? sum : sum + item.price * (item.qty || 1)),
     0,
   )
-  // 婚纱照按"件数"（qty）计套数，不再按单品 price 折算
+  // 婚纱照按件数（qty）统计
   const photoSetQty = items.reduce(
     (sum, item) => (isBundleItem(item) ? sum + (item.qty || 1) : sum),
     0,
   )
-  // 婚礼电影按档位赠送的套数，可直接抵扣婚纱照的计费套数
+  // 婚礼电影按价格档位赠送对应数量的婚纱照减免名额：
+  // ¥1,999 免 2 套 · ¥2,999 免 3 套 · ¥3,999 免 6 套 · ¥4,999 免 8 套（多支电影可累加）
   const giftSetCount = items.reduce(
     (sum, item) => sum + getFilmGiftSets(item) * (item.qty || 1),
     0,
   )
-  const purchasedSetCount = photoSetQty * SETS_PER_ITEM
-  const billableSetCount = Math.max(0, purchasedSetCount - giftSetCount)
-  const billablePhotoSetQty = billableSetCount / SETS_PER_ITEM
-  // 婚纱照先按件数分档：1-5 件 ¥299，6-10 件 ¥598，11-15 件 ¥897……
+  // 实际减免的婚纱照件数 & 尚未使用的免费名额 & 扣减赠品后需计费的件数
+  const freePhotoQty = Math.min(photoSetQty, giftSetCount)
+  const remainingGiftQty = Math.max(0, giftSetCount - photoSetQty)
+  const billablePhotoSetQty = Math.max(0, photoSetQty - giftSetCount)
+
+  // 按购物车顺序将免费减免名额分配到各婚纱照卡片，方便界面直观看见哪几套被减免
+  const giftAllocByKey = {}
+  let leftToAlloc = freePhotoQty
+  for (const item of items) {
+    if (!isBundleItem(item) || leftToAlloc <= 0) continue
+    const qty = item.qty || 1
+    const alloc = Math.min(qty, leftToAlloc)
+    if (alloc > 0) {
+      giftAllocByKey[item.key] = alloc
+      leftToAlloc -= alloc
+    }
+  }
+
+  // 减免前婚纱照打包价 vs 减免后按剩余计费件数计算的实付价
   const photoPriceBeforeGift = getPhotoSetPrice(photoSetQty)
-  // 电影赠品写真按 ¥59.8/套 直接折算金额抵扣（取整到元），最多抵完婚纱照打包价
-  const giftDiscount = Math.min(
-    photoPriceBeforeGift,
-    Math.round(giftSetCount * GIFT_SET_UNIT_PRICE),
-  )
-  const photoTotal = Math.max(0, photoPriceBeforeGift - giftDiscount)
+  const photoTotal = getPhotoSetPrice(billablePhotoSetQty)
+  const giftDiscount = Math.max(0, photoPriceBeforeGift - photoTotal)
   const subtotal = otherTotal + photoTotal
-  // 交付套数 = 单独购买的套数 + 电影赠送套数
-  const setCount = purchasedSetCount + giftSetCount
+
+  // 造型/照片/精修数量统计（每件已选婚纱照含 5 套造型 / 50 张照片 / 15 张精修）
+  const setCount = photoSetQty * SETS_PER_ITEM
+  const billableSetCount = billablePhotoSetQty * SETS_PER_ITEM
   const photoCount = setCount * PHOTOS_PER_SET
   const retouchCount = setCount * RETOUCH_PER_SET
-  // 已跨过的档数（用于展示「已含 X 档」），如 6-10 件为 1 档额外
-  const extraSets = Math.max(0, Math.ceil(photoSetQty / PHOTO_SET_INCLUDED) - 1)
+  // 已跨过的档数（用于展示「已含 X 档」）
+  const extraSets = Math.max(0, Math.ceil(billablePhotoSetQty / PHOTO_SET_INCLUDED) - 1)
   const total = Math.max(0, subtotal)
   // 单品原价合计（仅婚纱照部分按单品 price 累加），用于展示打包立减（不含赠品抵扣）
   const originalPhotoTotal = items.reduce(
@@ -149,6 +161,9 @@ export function calculateCartPricing(items = []) {
     subtotal,
     photoSetQty,
     giftSetCount,
+    freePhotoQty,
+    remainingGiftQty,
+    giftAllocByKey,
     billableSetCount,
     billablePhotoSetQty,
     setCount,

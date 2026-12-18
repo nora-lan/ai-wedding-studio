@@ -574,7 +574,8 @@ export function buildSelectionCopyText({
   customer = {},
   comboSections = [],
 }) {
-  const { setCount, total: totalAmount, photoCount, retouchCount } = calculateCartPricing(items)
+  const { setCount, total: totalAmount, photoCount, retouchCount, freePhotoQty, giftDiscount } =
+    calculateCartPricing(items)
   const sections = Array.isArray(comboSections)
     ? comboSections.filter(
         (s) => s && Array.isArray(s.combos) && s.combos.some((c) => c && (c.action || c.backdrop)),
@@ -605,6 +606,9 @@ export function buildSelectionCopyText({
         ]
       : []),
     `----------------`,
+    freePhotoQty > 0
+      ? `电影赠品减免：已减免 ${freePhotoQty} 套婚纱照${giftDiscount > 0 ? `（立减 ${formatMoney(giftDiscount)}）` : ''}`
+      : null,
     `已选合计：${setCount} 套造型 · ${photoCount} 张照片 · ${retouchCount} 张精修 · 参考总计 ${formatMoney(totalAmount)}`,
     `顾问微信/电话：${ADVISOR_INFO.phone}（${ADVISOR_INFO.name}）`,
   ].filter(Boolean)

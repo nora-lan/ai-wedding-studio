@@ -322,10 +322,42 @@
 }
 
 .cart-item-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
   font-family: var(--serif);
   font-size: 21px;
   font-weight: 600;
   color: var(--gold-bright);
+}
+
+.cart-item-price-origin {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: rgba(248, 242, 233, 0.38);
+  text-decoration: line-through;
+}
+
+.cart-item-price-gift {
+  font-family: var(--sans, system-ui, sans-serif);
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.cart-gift-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(230, 195, 157, 0.16);
+  border: 1px solid rgba(230, 195, 157, 0.42);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+  margin-left: 6px;
 }
 
 .cart-qty {
@@ -2072,6 +2104,16 @@
 
 .cart-summary-row.is-gift span {
   color: rgba(230, 195, 157, 0.9);
+}
+
+.cart-summary-gift-tip {
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(230, 195, 157, 0.1);
+  border: 1px dashed rgba(230, 195, 157, 0.32);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--gold-bright);
 }
 
 .cart-summary-total {

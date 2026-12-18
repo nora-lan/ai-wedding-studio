@@ -61,7 +61,6 @@ export default function CartPage({
 
   const {
     count,
-    subtotal,
     setCount,
     total,
     photoCount,
@@ -69,6 +68,10 @@ export default function CartPage({
     photoSetQty,
     photoSetPrice,
     giftSetCount,
+    freePhotoQty,
+    remainingGiftQty,
+    billablePhotoSetQty,
+    giftAllocByKey,
     giftDiscount,
     bundleDiscount,
   } = calculateCartPricing(items)
@@ -159,6 +162,8 @@ export default function CartPage({
                   const showCombos = item.kind !== 'film'
                   const combos = showCombos ? getCombos?.(item.key) || [] : []
                   const comboOpen = Boolean(openCombos[item.key])
+                  const freeQty = giftAllocByKey[item.key] || 0
+                  const isFullyFree = freeQty > 0 && freeQty >= (item.qty || 1)
 
                   return (
                     <div
@@ -186,6 +191,12 @@ export default function CartPage({
                           <span className={`cart-kind-tag${item.isCouple ? ' is-couple' : ''}`}>
                             {item.isCouple ? '双人造型 · 算 1 套' : KIND_LABELS[item.kind] || '高定甄选'}
                           </span>
+
+                          {freeQty > 0 && (
+                            <span className="cart-gift-badge">
+                              ✦ {isFullyFree ? '电影赠品减免 · ¥0' : `电影赠品减免 ${freeQty} 件`}
+                            </span>
+                          )}
 
                           {item.isCouple && onUnpairItem && (
                             <button
@@ -234,7 +245,21 @@ export default function CartPage({
                         <b>{item.name}</b>
                         <small>{item.subtitle}</small>
                         <div className="cart-item-bottom">
-                          <span className="cart-item-price">{formatPrice(item.price)}</span>
+                          <span className="cart-item-price">
+                            {isFullyFree ? (
+                              <>
+                                ¥0
+                                <s className="cart-item-price-origin">{formatPrice(item.price)}</s>
+                              </>
+                            ) : (
+                              <>
+                                {formatPrice(item.price)}
+                                {freeQty > 0 && (
+                                  <em className="cart-item-price-gift">已免 {freeQty} 件</em>
+                                )}
+                              </>
+                            )}
+                          </span>
                           <div className="cart-qty">
                             <button
                               type="button"
@@ -341,7 +366,7 @@ export default function CartPage({
                     <b>
                       共 {count} 件
                       {setCount > 0
-                        ? `（${setCount} 套${giftSetCount > 0 ? ` · 含赠 ${giftSetCount} 套` : ''} · ${photoCount} 张照片 · ${retouchCount} 张精修）`
+                        ? `（${setCount} 套造型 · ${photoCount} 张照片 · ${retouchCount} 张精修）`
                         : ''}
                     </b>
                   </div>
@@ -349,15 +374,29 @@ export default function CartPage({
                     <div className="cart-summary-row">
                       <span>
                         婚纱照打包（{photoSetQty} 件
-                        {giftSetCount > 0 ? ` · 赠品抵 ${giftSetCount} 套` : ''}）
+                        {freePhotoQty > 0 ? ` · 免 ${freePhotoQty} 套 · 实付 ${billablePhotoSetQty} 件` : ''}）
                       </span>
                       <b>{formatPrice(photoSetPrice)}</b>
                     </div>
                   )}
                   {giftSetCount > 0 && (
                     <div className="cart-summary-row is-gift">
-                      <span>电影赠品抵扣（{giftSetCount} 套）</span>
-                      <b>{giftDiscount > 0 ? `−${formatPrice(giftDiscount)}` : '已抵扣'}</b>
+                      <span>
+                        电影赠品减免（可免 {giftSetCount} 套
+                        {freePhotoQty > 0 ? ` · 已免 ${freePhotoQty} 套` : ''}）
+                      </span>
+                      <b>
+                        {giftDiscount > 0
+                          ? `−${formatPrice(giftDiscount)}`
+                          : freePhotoQty > 0
+                            ? `已免 ${freePhotoQty} 套`
+                            : `可免 ${giftSetCount} 套`}
+                      </b>
+                    </div>
+                  )}
+                  {remainingGiftQty > 0 && (
+                    <div className="cart-summary-gift-tip">
+                      ✦ 当前婚礼电影可减免 {giftSetCount} 套婚纱照，还可免费再选 {remainingGiftQty} 套
                     </div>
                   )}
                   {bundleDiscount > 0 && (
@@ -373,7 +412,9 @@ export default function CartPage({
                   <strong>{formatPrice(total)}</strong>
                 </div>
 
-                <p className="cart-note">✦ {PHOTO_PRICE_FULL} · 婚礼电影赠送写真按 ¥59.8/套折算抵扣（取整到元）· 男女礼服可合并配对</p>
+                <p className="cart-note">
+                  ✦ {PHOTO_PRICE_FULL} · 婚礼电影按档位减免对应婚纱照（¥1,999 免 2 套 / ¥2,999 免 3 套 / ¥3,999 免 6 套 / ¥4,999 免 8 套），超出部分按档位计费 · 男女礼服可合并配对
+                </p>
 
                 <button
                   type="button"

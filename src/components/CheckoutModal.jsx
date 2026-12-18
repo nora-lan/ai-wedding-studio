@@ -125,7 +125,8 @@ export default function CheckoutModal({ items = [], customer = {}, getCombos, on
   // previewLightbox: 'poster' | 'qr' | null
   const [previewLightbox, setPreviewLightbox] = useState(null)
 
-  const { count, total: subtotal, photoCount, retouchCount, setCount } = calculateCartPricing(items)
+  const { count, total: subtotal, photoCount, retouchCount, setCount, freePhotoQty, giftDiscount } =
+    calculateCartPricing(items)
 
   // 从各婚纱商品项汇总「商品名 + 该商品的 5 套搭配」，供海报与文字清单展示
   const comboSections = useMemo(() => {
@@ -299,7 +300,11 @@ export default function CheckoutModal({ items = [], customer = {}, getCombos, on
                 <div>
                   <strong>甄选参考总计</strong>
                   <small>
-                    {PHOTO_PRICE_FULL} · 共 {setCount} 套 {photoCount} 张照片 · {retouchCount} 张精修
+                    {PHOTO_PRICE_FULL}
+                    {freePhotoQty > 0
+                      ? ` · 电影赠品已免 ${freePhotoQty} 套婚纱照${giftDiscount > 0 ? `（立减 ${formatPrice(giftDiscount)}）` : ''}`
+                      : ''}
+                    {' '}· 共 {setCount} 套 {photoCount} 张照片 · {retouchCount} 张精修
                   </small>
                 </div>
                 <div className="bill-total-amount">

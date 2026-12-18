@@ -24,8 +24,18 @@ export default function CartDrawer({
   onGoStyles,
   onProceedCheckout,
 }) {
-  const { count, setCount, total, photoCount, retouchCount, photoSetQty, photoSetPrice, giftSetCount } =
-    calculateCartPricing(items)
+  const {
+    count,
+    setCount,
+    total,
+    photoCount,
+    retouchCount,
+    photoSetQty,
+    photoSetPrice,
+    giftSetCount,
+    freePhotoQty,
+    remainingGiftQty,
+  } = calculateCartPricing(items)
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -75,7 +85,10 @@ export default function CartDrawer({
           <div className="cart-privilege is-unlocked">
             <div className="cart-privilege-row">
               <span>
-                ✦ {photoSetQty} 件婚纱照打包 {formatPrice(photoSetPrice)} · 含 {setCount} 套造型{giftSetCount > 0 ? `（电影赠 ${giftSetCount} 套已抵扣）` : ''} · {photoCount} 张照片 · {retouchCount} 张精修
+                ✦ {photoSetQty} 件婚纱照实付 {formatPrice(photoSetPrice)}
+                {freePhotoQty > 0 ? `（电影已免 ${freePhotoQty} 套）` : ''}
+                {remainingGiftQty > 0 ? `（还可免费选 ${remainingGiftQty} 套）` : ''}
+                {setCount > 0 ? ` · 含 ${setCount} 套造型 · ${photoCount} 张照片 · ${retouchCount} 张精修` : ''}
               </span>
               <strong>尊享保障</strong>
             </div>
